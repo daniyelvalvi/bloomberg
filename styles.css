@@ -1,0 +1,329 @@
+:root {
+  --bg: #000;
+  --panel: #020919;
+  --line: #1f2f5a;
+  --cyan: #00d4ff;
+  --amber: #ffae00;
+  --green: #46e35d;
+  --red: #ff5b5b;
+  --text: #f2f6ff;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Consolas", "Menlo", monospace;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #05142f, #000);
+  color: var(--text);
+}
+
+.terminal-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.top-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #0a0a0a;
+  border-bottom: 2px solid var(--amber);
+  padding: 0.5rem 0.8rem;
+}
+
+.brand {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.bbg-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 6px var(--amber);
+}
+
+.brand-title {
+  color: var(--amber);
+  letter-spacing: 1px;
+}
+
+.status-items {
+  display: flex;
+  gap: 0.8rem;
+  font-size: 0.8rem;
+}
+
+.network.good {
+  color: var(--green);
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 0;
+}
+
+.launchpad {
+  background: #060606;
+  border-right: 1px solid var(--line);
+  padding: 0.8rem;
+  overflow: auto;
+}
+
+.launchpad h2,
+.launchpad h3 {
+  color: var(--amber);
+  margin: 0.3rem 0 0.6rem;
+}
+
+.quick-buttons {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.quick-buttons button,
+#messageForm button {
+  background: #111f42;
+  color: var(--cyan);
+  border: 1px solid #2a4a8f;
+  padding: 0.35rem 0.5rem;
+  cursor: pointer;
+}
+
+.quick-buttons button:hover,
+.tabs button.active {
+  background: #193677;
+}
+
+#watchlist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.85rem;
+}
+
+#watchlist li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.25rem 0;
+  border-bottom: 1px dotted #1f2f5a;
+}
+
+.function-help {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+}
+
+.main-screen {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 0;
+  background: var(--panel);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.tabs button {
+  background: #081838;
+  color: #89aef7;
+  border: 1px solid #243e73;
+  padding: 0.35rem 0.6rem;
+  cursor: pointer;
+}
+
+.screen-panel {
+  display: none;
+  padding: 0.8rem;
+  overflow: auto;
+}
+
+.screen-panel.active {
+  display: block;
+}
+
+.panel-title {
+  color: var(--cyan);
+  font-weight: 700;
+  margin-bottom: 0.7rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border: 1px solid #20346b;
+  padding: 0.35rem;
+  text-align: left;
+  font-size: 0.83rem;
+}
+
+th {
+  color: var(--amber);
+  background: #09132d;
+}
+
+.pos {
+  color: var(--green);
+}
+
+.neg {
+  color: var(--red);
+}
+
+.news-feed {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.news-item {
+  border: 1px solid #284884;
+  background: #061022;
+  padding: 0.6rem;
+}
+
+.news-item .tag {
+  color: var(--amber);
+  font-size: 0.76rem;
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.8rem;
+}
+
+.chart-card {
+  border: 1px solid #2a4a8f;
+  background: #030915;
+  padding: 0.5rem;
+}
+
+.sparkline {
+  width: 100%;
+  height: 64px;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.7rem;
+}
+
+.port-card {
+  border: 1px solid #3558a2;
+  padding: 0.6rem;
+  background: #07112a;
+}
+
+.message-window {
+  border: 1px solid #304f94;
+  min-height: 320px;
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+
+#messageLog {
+  padding: 0.6rem;
+  overflow: auto;
+  font-size: 0.85rem;
+}
+
+#messageForm {
+  display: flex;
+  border-top: 1px solid #3558a2;
+}
+
+#messageForm input {
+  flex: 1;
+  background: #020817;
+  color: var(--text);
+  border: none;
+  padding: 0.5rem;
+}
+
+.command-line {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  border-top: 1px solid var(--line);
+  background: #01050f;
+  align-items: center;
+}
+
+#commandInput {
+  background: #000;
+  border: 1px solid #2f52a1;
+  color: #87f2ff;
+  padding: 0.35rem;
+}
+
+#commandHint {
+  color: var(--amber);
+  font-size: 0.8rem;
+}
+
+.keyboard-strip {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.6rem;
+  background: #050505;
+  border-top: 2px solid #1d1d1d;
+  flex-wrap: wrap;
+}
+
+.key {
+  border: none;
+  padding: 0.4rem 0.65rem;
+  color: #000;
+  font-weight: 700;
+}
+
+.key.orange {
+  background: #ff8f00;
+}
+
+.key.green {
+  background: #57ff57;
+}
+
+.key.yellow {
+  background: #ffe658;
+}
+
+.key.blue {
+  background: #57b1ff;
+}
+
+.key.gray {
+  background: #cccccc;
+}
+
+@media (max-width: 980px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .launchpad {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    max-height: 34vh;
+  }
+}

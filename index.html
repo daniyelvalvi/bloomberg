@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bloomberg Terminal Web Replica</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="terminal-shell">
+      <header class="top-strip">
+        <div class="brand">
+          <span class="bbg-dot"></span>
+          <span class="brand-title">BLOOMBERG TERMINAL</span>
+        </div>
+        <div class="status-items">
+          <span id="clock">--:--:--</span>
+          <span id="timezone">NYC</span>
+          <span class="network good">NET OK</span>
+          <span class="status">LIVE DATA SIM</span>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <aside class="launchpad">
+          <h2>Launchpad</h2>
+          <div class="quick-buttons">
+            <button data-target="monitor">MKT MONITOR</button>
+            <button data-target="news">TOP NEWS</button>
+            <button data-target="charts">CHARTS</button>
+            <button data-target="econ">ECON CAL</button>
+            <button data-target="portfolio">PORTFOLIO</button>
+            <button data-target="messages">IB MESSAGES</button>
+          </div>
+          <h3>Watchlist</h3>
+          <ul id="watchlist"></ul>
+          <h3>Function Keys</h3>
+          <div class="function-help">
+            <span><b>F1</b> HELP</span>
+            <span><b>F8</b> MSG</span>
+            <span><b>F10</b> MENU</span>
+            <span><b>F12</b> QUIT</span>
+          </div>
+        </aside>
+
+        <main class="main-screen">
+          <nav class="tabs" id="tabNav"></nav>
+
+          <section class="screen-panel active" id="monitor">
+            <div class="panel-title">Global Market Monitor</div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Asset</th>
+                  <th>Last</th>
+                  <th>Change</th>
+                  <th>%</th>
+                  <th>Volume</th>
+                </tr>
+              </thead>
+              <tbody id="marketRows"></tbody>
+            </table>
+          </section>
+
+          <section class="screen-panel" id="news">
+            <div class="panel-title">Top News Feed (Simulated)</div>
+            <div id="newsFeed" class="news-feed"></div>
+          </section>
+
+          <section class="screen-panel" id="charts">
+            <div class="panel-title">Multi-Asset Sparkline Board</div>
+            <div id="chartGrid" class="chart-grid"></div>
+          </section>
+
+          <section class="screen-panel" id="econ">
+            <div class="panel-title">Economic Calendar</div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Time (ET)</th>
+                  <th>Country</th>
+                  <th>Event</th>
+                  <th>Forecast</th>
+                  <th>Prior</th>
+                </tr>
+              </thead>
+              <tbody id="econRows"></tbody>
+            </table>
+          </section>
+
+          <section class="screen-panel" id="portfolio">
+            <div class="panel-title">Portfolio Snapshot</div>
+            <div class="portfolio-grid" id="portfolioGrid"></div>
+          </section>
+
+          <section class="screen-panel" id="messages">
+            <div class="panel-title">Instant Bloomberg Style Messages</div>
+            <div class="message-window">
+              <div id="messageLog"></div>
+              <form id="messageForm">
+                <input id="messageInput" placeholder="Type simulated message..." />
+                <button type="submit">Send</button>
+              </form>
+            </div>
+          </section>
+
+          <footer class="command-line">
+            <label for="commandInput">Command</label>
+            <input
+              id="commandInput"
+              placeholder="Type command (e.g. N, WEI, ECST, PORT, HELP) and press Enter"
+              autocomplete="off"
+            />
+            <span id="commandHint">Ready.</span>
+          </footer>
+        </main>
+      </div>
+
+      <section class="keyboard-strip">
+        <button class="key orange">HELP</button>
+        <button class="key orange">NEWS</button>
+        <button class="key green">EQUITY</button>
+        <button class="key green">CORP</button>
+        <button class="key yellow">GOVT</button>
+        <button class="key yellow">MUNI</button>
+        <button class="key blue">INDEX</button>
+        <button class="key blue">CMDTY</button>
+        <button class="key gray">MSG</button>
+        <button class="key gray">MENU</button>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
